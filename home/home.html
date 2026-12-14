@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BiblioFonti</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+
+  <body>
+    <!-- HEADER: logo, navigazione e accesso. Su mobile resta solo l'hamburger -->
+    <header class="header">
+      <div class="container">
+        <a
+          class="logo"
+          href="../home/home.html"
+          aria-label="BiblioFonti, pagina iniziale"
+          ><b>BF</b> BiblioFonti</a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Menu di navigazione"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="menu">
+          <nav aria-label="Navigazione principale">
+            <a href="../catalogo/catalogo.html">Catalogo &amp; Fonti</a>
+            <a href="#">Le mie Raccolte</a>
+            <a href="../form/richiesta.html">Prestiti &amp; ILL</a>
+            <a href="#">Rete SBN</a>
+          </nav>
+          <div class="authentication">
+            <a href="#" class="btn">Accedi</a>
+            <a href="#" class="btn btn-primary">Registrati</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO: immagine + testo. L'immagine è rimossa su telefono piccolo -->
+      <section class="hero-section">
+        <div class="hero width">
+          <img
+            src="biblioteca.jpeg"
+            loading="lazy"
+            alt="Sala di lettura con un lungo tavolo in legno, scaffali a muro e pavimento a scacchi bianchi e neri"
+          />
+          <div class="hero-text">
+            <h1>Esplora le fonti, dove e quando vuoi</h1>
+            <p>
+              Esplora i cataloghi unificati, prenota riproduzioni ad alta
+              risoluzione o inoltra istanze di prestito interbibliotecario
+              nazionale.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RICERCA: il microfono è visibile su tutte le piattaforme -->
+      <section class="search width">
+        <form class="search-bar" role="search">
+          <input
+            type="search"
+            name="ricerca"
+            aria-label="Cerca nel catalogo"
+            placeholder="Cerca per autore, titolo o parola chiave…"
+          />
+          <button type="button" class="mic" aria-label="Cerca a voce">
+            🎤
+          </button>
+          <button class="btn btn-primary" type="submit">Cerca</button>
+        </form>
+      </section>
+
+      <!-- CARD CON I NUMERI; su telefono piccolo diventano uno slider -->
+      <section class="card-component width">
+        <!-- 1° CARD -->
+        <div class="card">
+          <ion-icon name="book" class="card-icon"></ion-icon>
+          <div class="card-group">
+            <p class="card-title">452.840</p>
+            <h3>Volumi e manoscritti censiti</h3>
+            <p>
+              Collezioni speciali, pergamene capitolari e fondi archivistici
+              unificati.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2° CARD -->
+        <div class="card">
+          <ion-icon name="globe" class="card-icon"></ion-icon>
+          <div class="card-group">
+            <p class="card-title">142 Sedi</p>
+            <h3>Rete biblioteche aperte</h3>
+            <p>
+              Servizio garantito e accessibile a ricercatori, docenti e liberi
+              studiosi.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3° CARD -->
+        <div class="card">
+          <ion-icon name="checkmark" class="card-icon"></ion-icon>
+          <div class="card-group">
+            <p class="card-title">88.500+</p>
+            <h3>Fogli digitalizzati</h3>
+            <p>
+              Visionatore scientifico ad alta risoluzione con trascrizione
+              paleografica.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVIZI: tre righe con testo e bottone-link -->
+      <section class="servizi-component width">
+        <h2>Strumenti e Servizi Disponibili</h2>
+
+        <!-- 1° SERVIZIO -->
+        <div class="servizi-card">
+          <div class="servizi-group">
+            <h3 class="servizi-title">Esplora il Catalogo Completo</h3>
+            <p class="servizi-paragraph">
+              Indagine analitica delle fonti e degli strumenti di catalogazione
+              relativi a tutte le sedi confederate.
+            </p>
+          </div>
+          <a class="servizi-button" href="../catalogo/catalogo.html"
+            >Consulta Catalogo</a
+          >
+        </div>
+
+        <!-- 2° SERVIZIO -->
+        <div class="servizi-card">
+          <div class="servizi-group">
+            <h3 class="servizi-title">
+              Modulo Richiesta e Prestito Interbibliotecario
+            </h3>
+            <p class="servizi-paragraph">
+              Richiedi la consultazione in sede o l'invio telematico di estratti
+              per saggi e capitoli non reperibili localmente
+            </p>
+          </div>
+          <a class="servizi-button" href="../form/richiesta.html"
+            >Compila il Modulo</a
+          >
+        </div>
+
+        <!-- 3° SERVIZIO -->
+        <div class="servizi-card">
+          <div class="servizi-group">
+            <h3 class="servizi-title">Consulta le Reti SBN</h3>
+            <p class="servizi-paragraph">
+              Scopri le reti del Servizio Bibliotecario Nazionale e accedi ai
+              cataloghi delle biblioteche aderenti per esplorare il patrimonio
+              bibliografico nazionale.
+            </p>
+          </div>
+          <a class="servizi-button" href="#">Esplora Reti SBN</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        © 2026 BiblioFonti &amp; Sistema Bibliotecario Nazionale (SBN / MUR)
+      </div>
+    </footer>
+
+    <script src="home.js"></script>
+    <!-- Libreria Ionicons (icone delle card) -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

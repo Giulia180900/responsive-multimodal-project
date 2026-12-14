@@ -1,0 +1,996 @@
+/* 
+   INDICE
+   1. Variabili
+   2. Base
+   3. Intestazione (header)
+   4. Bottoni
+   5. Campi e elementi comuni
+   6. Footer
+   7. Pagina Catalogo (ricerca, sede, filtri, risultati, raccolte, dialog)
+   8. Media query: Tablet (<=1024px), Mobile (<=750px), Telefono piccolo (<=500px)
+   9. Media query di interazione: hover e pointer
+
+/* 
+    1. VARIABILI 
+*/
+:root {
+  --cremisi: #900000;
+  --cremisi-scuro: #660000;
+  --inchiostro: #1a1a24;
+  --testo: #2b2b36;
+  --testo-tenue: #5f5d57;
+  --sfondo: #f4f1ea;
+  --carta: #fcfbf9;
+  --carta-scura: #f7f6f2;
+  --bordo: #e2ddd4;
+  --verde: #1b6b3e;
+  --ocra: #9a5b00;
+  --errore: #ba1a1a;
+
+  --serif: "EB Garamond", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+/* 
+    2. BASE 
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--testo);
+  background: var(--carta);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--inchiostro);
+  margin: 0;
+}
+
+a {
+  color: var(--cremisi);
+}
+
+/* Link che hanno l'aspetto di un bottone (Accedi, Registrati, Richiedi ILL) */
+a.btn {
+  text-decoration: none;
+  display: inline-block;
+  align-content: center;
+}
+
+/* Contenitore centrato a larghezza massima */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* 
+    3. INTESTAZIONE
+*/
+.header {
+  background: #fff;
+  border-bottom: 1px solid var(--bordo);
+}
+
+/* Riga dell'header: logo, menu e bottoni di accesso */
+.header .container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 4rem;
+  justify-content: space-around;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+
+.logo b {
+  color: var(--cremisi);
+}
+
+/* Logo e bottoni non si restringono mai */
+.logo,
+.authentication {
+  flex-shrink: 0;
+}
+
+/* Su desktop il contenitore .menu "scompare": nav e authentication diventano figli diretti di .container */
+.menu {
+  display: contents;
+}
+
+/* Il bottone hamburger appare solo a <=750px */
+.menu-toggle {
+  display: none;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header nav a {
+  color: var(--testo-tenue);
+  text-decoration: none;
+  padding: 1.25rem 0;
+  white-space: nowrap; /* i link non vanno a capo */
+}
+
+/* Voce della pagina corrente */
+.header nav a.active {
+  color: var(--cremisi);
+  font-weight: 600;
+  border-bottom: 2px solid var(--cremisi);
+}
+
+.authentication {
+  display: flex;
+  gap: 0.8rem;
+}
+
+/* 
+    4. BOTTONI
+*/
+.btn {
+  font: 600 0.875rem var(--sans);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--inchiostro);
+  background: var(--carta);
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+
+/* Bottone principale (cremisi) */
+.btn-primary {
+  background: var(--cremisi);
+  border-color: var(--cremisi);
+  color: #fff;
+}
+
+/* Bottone scuro (azioni secondarie importanti) */
+.btn-dark {
+  background: var(--inchiostro);
+  color: #fff;
+}
+
+/* Stato "Salvato" del bottone Salva (classe aggiunta da catalogo.js) */
+.btn.saved {
+  background: var(--inchiostro);
+  color: #fff;
+}
+
+/* 
+    5. CAMPI E ELEMENTI COMUNI
+*/
+/* Etichetta piccola in maiuscolo */
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--testo-tenue);
+}
+
+/* Testo a spaziatura fissa (segnature, codici) */
+.code {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+/* Aspetto comune di input e select */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+select {
+  width: 100%;
+  font: 1rem var(--sans);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #b8b2a7;
+  background: var(--carta);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--cremisi);
+}
+
+/* 
+    6. FOOTER
+*/
+.footer {
+  background: var(--inchiostro);
+  color: #d6d1c7;
+  border-top: 2px solid var(--cremisi);
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  font-size: 0.875rem;
+}
+
+/* 
+   7. PAGINA CATALOGO
+
+/* ----- 7.1 Ricerca ----- */
+/* Fascia con titolo e barra di ricerca */
+.search {
+  background: var(--sfondo);
+  border-bottom: 1px solid var(--bordo);
+  padding: 2rem 0;
+}
+
+.search h1 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin: 0.25rem 0 1rem;
+}
+
+/* Barra: campo + microfono + bottone Cerca */
+.search-bar {
+  display: flex;
+  max-width: 56rem;
+  border: 2px solid var(--inchiostro);
+  background: var(--carta);
+}
+
+.search-bar input {
+  border: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.search-bar .btn {
+  border: 0;
+  padding: 0 2rem;
+}
+
+/* Microfono per la ricerca vocale: visibile su tutte le piattaforme */
+.search-bar .mic {
+  display: block;
+  border: 0;
+  border-left: 1px solid var(--bordo);
+  background: var(--carta-scura);
+  padding: 0 0.9rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Microfono in ascolto (classe aggiunta da catalogo.js) */
+.search-bar .mic.ascolto {
+  background: var(--cremisi);
+  color: #fff;
+}
+
+/* Opzioni sotto la barra (solo testi completi, rete SBN) */
+.options {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* 7.2 Sede di riferimento (geolocalizzazione) */
+
+.geo {
+  background: var(--carta-scura);
+  border-bottom: 1px solid var(--bordo);
+  padding: 0.75rem 0;
+}
+
+.geo-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.geo-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.geo-place {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.geo-icon {
+  color: var(--cremisi);
+  flex-shrink: 0;
+}
+
+.geo-note {
+  color: var(--testo-tenue);
+  font-size: 0.875rem;
+}
+
+.geo-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.geo-actions .btn {
+  padding: 0.4rem 1rem;
+}
+
+.geo-actions select {
+  width: auto;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.5rem;
+}
+
+/* "Usa la mia posizione": compare solo su mobile (<=750px) */
+#geo-locate {
+  display: none;
+}
+
+/* 7.3 Griglia a tre colonne e pannelli */
+
+/* Desktop: filtri -- risultati -- raccolte */
+.grid {
+  display: grid;
+  grid-template-columns: 240px 1fr 260px;
+  gap: 2rem;
+  align-items: start;
+  padding-top: 2rem;
+}
+
+/* Riquadro generico (filtri e raccolte) */
+.panel {
+  background: var(--carta);
+  border: 1px solid var(--bordo);
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  font-size: 1.2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bordo);
+  margin-bottom: 1rem;
+}
+
+/* 7.4 Filtri (colonna sinistra) */
+
+/* Gruppo di filtri (fieldset con legend) */
+.filter {
+  margin-bottom: 1.25rem;
+}
+
+fieldset.filter {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  min-width: 0;
+}
+
+legend.label {
+  padding: 0;
+}
+
+.filter .label {
+  margin: 0 0 0.5rem;
+}
+
+/* Riga di un filtro: casella a sinistra, conteggio a destra */
+.filter label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  padding: 0.2rem 0;
+}
+
+.filter span.count {
+  font-family: var(--mono);
+  color: var(--testo-tenue);
+}
+
+/* 7.5 Risultati (colonna centrale) */
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Barra con numero di risultati e ordinamento */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bordo);
+  padding-bottom: 0.5rem;
+}
+
+/* Contenitore dei controlli: su desktop non cambia il layout */
+.toolbar {
+  display: contents;
+}
+
+/* Select nativo dell'ordinamento (desktop e tablet) */
+.results-header select {
+  width: auto;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Bottoni Filtri e Ordina: esistono solo su mobile */
+.filters-btn,
+.sort {
+  display: none;
+}
+
+/* 7.6 Scheda di un risultato */
+
+.card {
+  background: var(--carta);
+  border: 1px solid var(--bordo);
+  padding: 1.5rem;
+}
+
+/* Tipo di risorsa a sinistra, disponibilità a destra */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.card-header .label {
+  align-self: center;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0.5rem 0;
+}
+
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  color: var(--cremisi);
+  text-decoration: underline;
+}
+
+.author {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.details {
+  font-size: 0.8125rem;
+  color: var(--testo-tenue);
+  margin: 0.15rem 0 0.75rem;
+}
+
+/* Estratto del testo (rimosso su mobile) */
+.excerpt {
+  background: var(--carta-scura);
+  border-left: 2px solid var(--cremisi);
+  font: italic 0.95rem var(--serif);
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
+/* Dove si trova il volume (<details> apribile) */
+.location {
+  background: var(--carta-scura);
+  border: 1px solid var(--bordo);
+  font-size: 0.875rem;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.location summary {
+  cursor: pointer;
+}
+
+.location p {
+  margin: 0.5rem 0 0;
+  color: var(--testo-tenue);
+}
+
+/* Riga dei bottoni: Leggi / Salva / Cita */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--bordo);
+  padding-top: 1rem;
+}
+
+/* Colori dello stato di disponibilità */
+.ok {
+  color: var(--verde);
+}
+
+.pending {
+  color: var(--ocra);
+}
+
+.unavailable {
+  color: var(--testo-tenue);
+}
+
+/* 7.7 Raccolte (colonna destra) */
+
+/* Una riga per raccolta, separata da una linea */
+.collection {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.collection:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.collection .label,
+.collection strong,
+.collection .count {
+  display: block;
+}
+
+.collection strong {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.25;
+  color: var(--inchiostro);
+  margin: 0.15rem 0;
+}
+
+.collection .count {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--testo-tenue);
+}
+
+/* 7.8 Finestra della citazione */
+
+dialog {
+  background: var(--carta);
+  border: 2px solid var(--inchiostro);
+  box-shadow: 4px 4px 0 rgba(26, 26, 36, 0.15);
+  max-width: 32rem;
+  padding: 1.5rem;
+}
+
+dialog::backdrop {
+  background: rgba(26, 26, 36, 0.6);
+}
+
+dialog blockquote {
+  background: var(--carta-scura);
+  border: 1px solid var(--bordo);
+  font: 1.1rem var(--serif);
+  margin: 1rem 0;
+  padding: 0.75rem;
+}
+
+/* 
+   8. MEDIA QUERIES 
+   Sopra 1024px non c'è nessuna media query: è il layout Desktop.
+*/
+
+/* ---------- TABLET: max-width 1024px ---------- */
+@media (max-width: 1024px) {
+  /* Header compatto per far entrare tutta la navigazione */
+  .header .container {
+    gap: 0;
+    padding: 0 1.5rem;
+  }
+
+  .header nav {
+    gap: 1rem;
+  }
+
+  .header nav a {
+    font-size: 0.9rem;
+  }
+
+  .authentication .btn {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .label-span {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  /* Da 3 a 2 colonne: filtri stretti + risultati; le raccolte passano sotto i filtri (grid-template-areas) */
+  .grid {
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "filters results"
+      "collections results";
+    gap: 1.5rem;
+  }
+
+  .grid > aside:first-child {
+    grid-area: filters;
+  }
+
+  .results {
+    grid-area: results;
+  }
+
+  .grid > aside:last-child {
+    grid-area: collections;
+  }
+}
+
+/* ---------- MOBILE: max-width 750px ---------- */
+@media (max-width: 750px) {
+  /* Header: compare l'hamburger, il menu diventa a tendina */
+  .header {
+    position: relative;
+  }
+
+  .header .container {
+    flex-wrap: wrap;
+    height: 4rem;
+    padding: 1rem;
+    row-gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block;
+    border: 1px solid var(--inchiostro);
+    padding: 0.4rem 0.7rem;
+    font-size: 1rem;
+    cursor: pointer;
+    background: none;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  /* Menu aperto: classe .open aggiunta da catalogo.js */
+  .header.open .menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    z-index: 10;
+    background-color: var(--carta);
+    border: 1px solid var(--inchiostro);
+    padding: 1rem 1rem 1.5rem 1rem;
+  }
+
+  .header nav {
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-end;
+  }
+
+  .header nav a {
+    padding: 0.5rem 0 0.5rem 0;
+  }
+
+  .authentication {
+    justify-content: flex-end;
+  }
+
+  /* Ricerca: titoli più piccoli e microfono visibile */
+  .search h1 {
+    font-size: 2.1rem;
+  }
+
+  .search-bar input {
+    font-size: 1.1rem;
+  }
+
+  .search-bar .mic {
+    display: block;
+  }
+
+  /* Sede: bottone GPS visibile */
+  #geo-locate {
+    display: inline-block;
+  }
+
+  .geo-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .geo-actions .btn,
+  .geo-actions select {
+    min-width: 0;
+  }
+
+  /* Layout: una sola colonna */
+  .grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative; /* ancora per i riquadri filtri e ordinamento */
+    gap: 1.5rem;
+  }
+
+  .results {
+    display: contents;
+  }
+
+  /* Barra dei risultati: testo e controlli in due riquadri separati */
+  .results-header {
+    order: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    border: 0;
+    padding: 0;
+  }
+
+  .results-header > span,
+  .toolbar {
+    background: var(--carta);
+    border: 1px solid var(--bordo);
+    padding: 1rem;
+  }
+
+  /* Controlli: Filtri a sinistra, Ordina a destra */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Il select nativo sparisce, lo sostituisce il riquadro Ordina */
+  .sort-label {
+    display: none;
+  }
+
+  .filters-btn,
+  .sort {
+    display: block;
+  }
+
+  .sort {
+    position: relative; /* ancora per il riquadro dell'ordinamento */
+  }
+
+  .toolbar-btn::after {
+    content: " ▾";
+  }
+
+  /* Filtri: la colonna diventa un riquadro a comparsa */
+  .grid > aside:first-child {
+    display: none;
+    position: absolute;
+    left: 2rem;
+    width: min(22rem, calc(100% - 4rem));
+    z-index: 10;
+    background-color: var(--carta);
+    border: 1px solid var(--inchiostro);
+    padding: 1rem 1rem 0.5rem;
+  }
+
+  /* Aperto: classe aggiunta da catalogo.js */
+  .grid.filters-open > aside:first-child {
+    display: block;
+  }
+
+  /* Ordinamento: riquadro a comparsa creato da catalogo.js */
+  .sort-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    min-width: 12rem;
+    background-color: var(--carta);
+    border: 1px solid var(--inchiostro);
+    padding: 0.5rem 1rem;
+  }
+
+  .sort-menu.open {
+    display: block;
+  }
+
+  .sort-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    font: 1rem var(--sans);
+    cursor: pointer;
+  }
+
+  .sort-menu button.current {
+    color: var(--cremisi);
+    font-weight: 600;
+  }
+
+  /* Schede: dopo la barra; niente estratto; bottoni a tutta larghezza */
+  .results > .card {
+    order: 3;
+  }
+
+  .excerpt {
+    display: none;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.7rem 1rem;
+  }
+
+  .card h3 {
+    font-size: 1.3rem;
+  }
+
+  .card-header,
+  .results-header > span {
+    font-size: 0.8125rem;
+  }
+
+  /* Raccolte: rimosse su mobile */
+  .grid > aside:last-child {
+    display: none;
+  }
+}
+
+/* ---------- TELEFONO PICCOLO: max-width 500px ---------- */
+@media (max-width: 500px) {
+  .logo {
+    font-size: 1.15rem;
+  }
+
+  .search h1 {
+    font-size: 1.7rem;
+    line-height: 1.2;
+  }
+
+  .search-bar input {
+    font-size: 1rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .search-bar .btn {
+    padding: 0 1.1rem;
+  }
+
+  .options {
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+  }
+
+  .geo-text {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .geo-note {
+    font-size: 0.78rem;
+  }
+
+  .geo-actions .btn,
+  .geo-actions select {
+    font-size: 0.8125rem;
+    padding: 0 1rem;
+  }
+
+  /* Schede: stato sotto l'etichetta e testi più piccoli */
+  .card h3 {
+    font-size: 1.15rem;
+  }
+
+  .author {
+    font-size: 0.875rem;
+  }
+
+  .details,
+  .location,
+  .card-header,
+  .results-header > span {
+    font-size: 0.78rem;
+  }
+
+  .card-header {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  .card-header .label {
+    align-self: flex-start; /* sovrascrive align-self: center della regola base */
+    font-size: 0.68rem;
+  }
+
+  .actions .btn,
+  .toolbar-btn {
+    font-size: 0.8125rem;
+  }
+}
+
+/* 
+   9. MEDIA QUERY DI INTERAZIONE (non dipendono dalla larghezza)
+*/
+
+/* Dispositivi con mouse: gli effetti hover esistono solo qui */
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--carta-scura);
+  }
+
+  .btn-primary:hover {
+    background: var(--cremisi-scuro);
+  }
+
+  .btn-dark:hover {
+    background: #000;
+  }
+
+  /* Il bottone "Salvato" mantiene il suo colore anche in hover */
+  .btn.saved:hover {
+    background: var(--inchiostro);
+  }
+}
+
+/* Dispositivi touch: bersagli più grandi (almeno 44px) */
+@media (pointer: coarse) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .btn,
+  .mic {
+    min-height: 44px;
+  }
+
+  .filter label {
+    padding: 0.5rem 0;
+    align-items: center;
+  }
+
+  /* I bottoni dell'header restano compatti */
+  .authentication .btn {
+    min-height: 0;
+  }
+}

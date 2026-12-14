@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BiblioFonti — Catalogo e Fonti</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="catalogo.css" />
+  </head>
+  <body>
+    <!-- HEADER: logo, navigazione e accesso. Su mobile resta solo l'hamburger -->
+    <header class="header">
+      <div class="container">
+        <a
+          class="logo"
+          href="../home/home.html"
+          aria-label="BiblioFonti, pagina iniziale"
+          ><b>BF</b> BiblioFonti</a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Menu di navigazione"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="menu">
+          <nav aria-label="Navigazione principale">
+            <a class="active" href="../catalogo/catalogo.html"
+              >Catalogo &amp; Fonti</a
+            >
+            <a href="#">Le mie Raccolte</a>
+            <a href="../form/richiesta.html">Prestiti &amp; ILL</a>
+            <a href="#">Rete SBN</a>
+          </nav>
+          <div class="authentication">
+            <a href="#" class="btn">Accedi</a>
+            <a href="#" class="btn btn-primary">Registrati</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- RICERCA: titolo, barra con microfono e opzioni -->
+      <section class="search">
+        <div class="container">
+          <span class="label">Archivio accademico SBN</span>
+          <h1>Esplora Fonti Primarie, Edizioni Critiche e Trattati</h1>
+
+          <form class="search-bar" role="search">
+            <input
+              type="search"
+              value="Paleografia latina manoscritti"
+              aria-label="Cerca nel catalogo"
+            />
+            <button type="button" class="mic" aria-label="Cerca a voce">
+              🎤
+            </button>
+            <button class="btn btn-primary" type="submit">Cerca</button>
+          </form>
+
+          <div class="options">
+            <label
+              ><input type="checkbox" checked /> Solo testi completi (Open
+              Access / PDF)</label
+            >
+            <label
+              ><input type="checkbox" checked /> Includi Rete Interbibliotecaria
+              (SBN)</label
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- SEDE DI RIFERIMENTO: il bottone GPS è visibile solo su mobile, il menu per scegliere la città è su tutte le piattaforme -->
+      <section class="geo" aria-label="Sede di riferimento">
+        <div class="container geo-inner">
+          <p class="geo-text" aria-live="polite">
+            <span class="label">La tua sede</span>
+            <span class="geo-place">
+              <svg
+                class="geo-icon"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+                />
+              </svg>
+              <strong id="geo-citta">Bologna</strong>
+              <span class="geo-note" id="geo-note"
+                >Bibl. Umanistica Centrale</span
+              >
+            </span>
+          </p>
+          <div class="geo-actions">
+            <button class="btn" id="geo-locate" type="button">
+              Usa la mia posizione
+            </button>
+            <select id="geo-select" aria-label="Cambia sede">
+              <option value="bologna">Bologna</option>
+              <option value="milano">Milano</option>
+              <option value="firenze">Firenze</option>
+              <option value="roma">Roma</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRIGLIA: filtri -- risultati -- raccolte (desktop 3 colonne, tablet 2, mobile 1) -->
+      <div class="container grid">
+        <!-- Colonna sinistra: filtri (su mobile diventa un riquadro a comparsa) -->
+        <aside class="panel">
+          <h2>Filtra Risultati</h2>
+
+          <fieldset class="filter">
+            <legend class="label">Accesso</legend>
+            <label>
+              <span class="label-span">
+                <input type="checkbox" checked /> PDF Disponibile</span
+              >
+              <span class="count">142</span>
+            </label>
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" checked /> In sede (<span
+                  class="sede-nome"
+                  >Bologna</span
+                >)</span
+              >
+              <span class="count">38</span></label
+            >
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" checked /> Prestito</span
+              >
+              <span class="count">91</span></label
+            >
+          </fieldset>
+
+          <fieldset class="filter">
+            <legend class="label">Tipo di risorsa</legend>
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" checked /> Edizioni critiche</span
+              >
+              <span class="count">44</span></label
+            >
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" checked /> Manuali universitari</span
+              >
+              <span class="count">26</span></label
+            >
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" /> Monografie</span
+              >
+              <span class="count">112</span></label
+            >
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" /> Fonti e manoscritti</span
+              >
+              <span class="count">15</span></label
+            >
+          </fieldset>
+
+          <fieldset class="filter">
+            <legend class="label">Lingua</legend>
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" checked /> Italiano</span
+              >
+              <span class="count">160</span></label
+            >
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" checked /> Latino</span
+              >
+              <span class="count">84</span></label
+            >
+            <label
+              ><span class="label-span"><input type="checkbox" /> Inglese</span>
+              <span class="count">95</span></label
+            >
+            <label
+              ><span class="label-span"
+                ><input type="checkbox" /> Francese</span
+              >
+              <span class="count">42</span></label
+            >
+          </fieldset>
+        </aside>
+
+        <!-- Colonna centrale: barra dei risultati e schede. data-anno e data-autore servono a catalogo.js per ordinare -->
+        <section class="results">
+          <!-- Barra: numero di risultati + ordinamento -->
+          <div class="results-header">
+            <span
+              ><strong>4 risultati</strong> per «Paleografia latina
+              manoscritti»</span
+            >
+
+            <!-- Si vede solo su mobile -->
+            <div class="toolbar">
+              <button class="btn toolbar-btn filters-btn" type="button">
+                Filtri
+              </button>
+
+              <!-- Si vede su tutte le piattaforme, ma su mobile diventa un solo button -->
+              <label class="sort-label">
+                Ordina per
+                <select name="orderby">
+                  <option>Rilevanza</option>
+                  <option>Data: più recenti</option>
+                  <option>Data: più antichi</option>
+                  <option>Autore A-Z</option>
+                </select>
+              </label>
+
+              <div class="sort">
+                <button class="btn toolbar-btn sort-btn" type="button">
+                  Ordina
+                </button>
+                <!-- Le voci sono create da catalogo.js -->
+                <div class="sort-menu"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Risultato 1: PDF online -->
+          <article class="card" data-anno="1995" data-autore="Da Vinci">
+            <div class="card-header">
+              <span class="label">Edizione critica · 1995</span>
+              <span class="ok">● PDF online disponibile</span>
+            </div>
+            <h3>
+              <a href="#"
+                >Trattato della Pittura e delle Arti Liberali (Edizione Critica
+                con Commento Filologico)</a
+              >
+            </h3>
+            <p class="author">
+              <strong>Leonardo da Vinci</strong> · a cura di C. Pedretti e P.
+              Vecchi
+            </p>
+            <p class="details">
+              Firenze: Giunti Barbera · DOI: 10.1484/M.ART-EB.5.112849
+            </p>
+            <!-- L'estratto è rimosso su mobile -->
+            <p class="excerpt">
+              «L'opera raccoglie l'intera tradizione della paleografia latina
+              del Codice Urbinate lat. 1270, conservato presso la Biblioteca
+              Apostolica Vaticana…»
+            </p>
+            <div class="actions">
+              <button class="btn btn-primary">Leggi PDF</button>
+              <button class="btn save" data-titolo="Trattato della Pittura">
+                Salva
+              </button>
+              <button
+                class="btn cite"
+                data-citazione="Leonardo da Vinci. Trattato della Pittura, a cura di C. Pedretti, Firenze: Giunti, 1995."
+              >
+                Cita
+              </button>
+            </div>
+          </article>
+
+          <!-- Risultato 2: disponibile in sede -->
+          <article class="card" data-anno="2021" data-autore="Cencetti">
+            <div class="card-header">
+              <span class="label">Manuale didattico · 2021</span>
+              <span class="ok"
+                >● In sede (<span class="sede-nome">Bologna</span>)</span
+              >
+            </div>
+            <h3><a href="#">Manuale di Paleografia Latina e Diplomatica</a></h3>
+            <p class="author">
+              <strong>Giorgio Cencetti</strong> · nuova edizione riveduta e
+              ampliata
+            </p>
+            <p class="details">Roma: Jouvence · ISBN 978-88-555-3412-1</p>
+            <details class="location">
+              <summary>
+                Bibl. Umanistica Centrale — segnatura
+                <span class="code">Coll. MAN-849-B</span> (2 copie libere)
+              </summary>
+              <p>
+                Via Zamboni 34, Bologna. Lun–Ven 08:30–19:00, Sab 09:00–13:00.
+              </p>
+            </details>
+            <div class="actions">
+              <button class="btn btn-dark">Prenota ritiro</button>
+              <button class="btn save" data-titolo="Manuale di Paleografia">
+                Salva
+              </button>
+              <button
+                class="btn cite"
+                data-citazione="Cencetti, Giorgio. Manuale di Paleografia Latina e Diplomatica. Roma: Jouvence, 2021."
+              >
+                Cita
+              </button>
+            </div>
+          </article>
+
+          <!-- Risultato 3: prestito interbibliotecario (porta al modulo) -->
+          <article class="card" data-anno="1960" data-autore="Manaresi">
+            <div class="card-header">
+              <span class="label">Fonte diplomatica · 1960</span>
+              <span class="pending"
+                >● Prestito interbibliotecario (Milano)</span
+              >
+            </div>
+            <h3>
+              <a href="#"
+                >Codice Diplomatico Longobardo — Vol. IV: Le Carte dei Secoli
+                VIII e IX</a
+              >
+            </h3>
+            <p class="author"><strong>Cesare Manaresi</strong> (ed.)</p>
+            <p class="details">
+              Roma: Istituto Storico Italiano per il Medio Evo · SBN CFI0149021
+            </p>
+            <details class="location">
+              <summary>
+                Disponibile presso la Bibl. Braidense di Milano (consegna ILL in
+                3-4 giorni)
+              </summary>
+              <p>
+                Via Brera 28, Milano. Desk ILL: Lun–Ven 09:00–18:15, Sab
+                09:00–13:30.
+              </p>
+            </details>
+            <div class="actions">
+              <a class="btn btn-primary" href="../form/richiesta.html"
+                >Richiedi ILL</a
+              >
+              <button
+                class="btn save"
+                data-titolo="Codice Diplomatico Longobardo"
+              >
+                Salva
+              </button>
+              <button
+                class="btn cite"
+                data-citazione="Manaresi, Cesare (ed.). Codice Diplomatico Longobardo, Vol. IV. Roma: ISIME, 1960."
+              >
+                Cita
+              </button>
+            </div>
+          </article>
+
+          <!-- Risultato 4: in prestito -->
+          <article class="card" data-anno="2022" data-autore="Cortese">
+            <div class="card-header">
+              <span class="label">Manuale didattico · 2022</span>
+              <span class="unavailable"
+                >● In prestito (rientro:
+                <time datetime="2026-05-28">28 maggio</time>)</span
+              >
+            </div>
+            <h3>
+              <a href="#"
+                >Lineamenti di Storia Medievale: Fonti e Metodi per l'Indagine
+                Documentaria</a
+              >
+            </h3>
+            <p class="author"><strong>Antonio Cortese</strong></p>
+            <p class="details">Bologna: Il Mulino · ISBN 978-88-152-7819-0</p>
+            <p class="location">
+              In coda come 1° richiedente · 3 copie regionali disponibili
+            </p>
+            <div class="actions">
+              <button class="btn btn-dark">Prenota o ILL</button>
+              <button
+                class="btn save"
+                data-titolo="Lineamenti di Storia Medievale"
+              >
+                Salva
+              </button>
+              <button
+                class="btn cite"
+                data-citazione="Cortese, Antonio. Lineamenti di Storia Medievale. Bologna: Il Mulino, 2022."
+              >
+                Cita
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Colonna destra: raccolte (rimosse su mobile) -->
+        <aside class="panel">
+          <h2>Le mie Raccolte</h2>
+
+          <div class="collection">
+            <span class="label">Tesi magistrale</span>
+            <strong>Trattati Umanistici</strong>
+            <span class="count">18 fonti</span>
+          </div>
+
+          <div class="collection">
+            <span class="label">Cattedra</span>
+            <strong>Diritto Medievale</strong>
+            <span class="count">7 fonti</span>
+          </div>
+
+          <div class="collection">
+            <span class="label">Seminario</span>
+            <strong>Lettere del Settecento</strong>
+            <span class="count">12 fonti</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        © 2026 BiblioFonti &amp; Sistema Bibliotecario Nazionale (SBN / MUR)
+      </div>
+    </footer>
+
+    <!-- FINESTRA CITAZIONE: <dialog> nativo aperto dal bottone Cita -->
+    <dialog id="finestra-citazione">
+      <h2>Citazione bibliografica</h2>
+      <blockquote id="testo-citazione"></blockquote>
+      <button class="btn btn-dark" id="copia">Copia citazione</button>
+      <button class="btn" id="chiudi">Chiudi</button>
+    </dialog>
+
+    <script src="catalogo.js"></script>
+  </body>
+</html>
