@@ -272,7 +272,7 @@ img {
   margin: 0 0 1rem 0;
 }
 
-.card-group h3 {
+.card-group h2 {
   font-size: 1rem;
   margin: 0.5rem 0 0.5rem 0;
 }
@@ -518,7 +518,7 @@ img {
     border: 0.5px solid var(--inchiostro);
   }
 
-  .card h3 {
+  .card h2 {
     font-size: 1.2rem;
     text-align: center;
   }
