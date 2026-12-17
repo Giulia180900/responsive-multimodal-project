@@ -61,7 +61,6 @@ a {
 }
 
 a.btn {
-  text-decoration: none;
   display: inline-block;
 }
 
@@ -133,7 +132,6 @@ img {
 
 .header nav a {
   color: var(--testo-tenue);
-  text-decoration: none;
   padding: 1.25rem 0;
   white-space: nowrap; /* i link non vanno a capo */
 }
@@ -160,6 +158,7 @@ img {
   background: var(--carta);
   color: var(--inchiostro);
   cursor: pointer;
+  text-decoration: underline;
 }
 
 /* Bottone principale (cremisi) */
@@ -323,7 +322,7 @@ img {
   cursor: pointer;
   background-color: var(--bordo);
   padding: 1rem 0;
-  text-decoration: none;
+  text-decoration: underline;
   color: var(--inchiostro);
 }
 
