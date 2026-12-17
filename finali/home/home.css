@@ -26,6 +26,7 @@
   --verde: #1b6b3e;
   --ocra: #9a5b00;
   --errore: #ba1a1a;
+  --bianco: #fff;
 
   --serif: "EB Garamond", Georgia, serif;
   --sans: "Source Sans 3", system-ui, sans-serif;
@@ -336,6 +337,10 @@ img {
   margin-top: 3rem;
   padding: 1.5rem 0;
   font-size: 0.875rem;
+}
+
+.footer .container {
+  color: var(--bianco);
 }
 
 /*
