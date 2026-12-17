@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BiblioFonti — Richiesta di Consultazione e Prestito</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="richiesta.css" />
+  </head>
+  <body>
+    <!-- HEADER: logo, navigazione e accesso. Su mobile resta solo l'hamburger -->
+    <header class="header">
+      <div class="container">
+        <a
+          class="logo"
+          href="../home/home.html"
+          aria-label="BiblioFonti, pagina iniziale"
+          ><b>BF</b> BiblioFonti</a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Menu di navigazione"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="menu">
+          <nav aria-label="Navigazione principale">
+            <a href="../catalogo/catalogo.html">Catalogo &amp; Fonti</a>
+            <a href="#">Le mie Raccolte</a>
+            <a class="active" href="../form/richiesta.html"
+              >Prestiti &amp; ILL</a
+            >
+            <a href="#">Rete SBN</a>
+          </nav>
+          <div class="authentication">
+            <a href="#" class="btn">Accedi</a>
+            <a href="#" class="btn btn-primary">Registrati</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container form-page">
+      <h1>Richiesta di Consultazione e Prestito</h1>
+      <p class="subtitle">
+        Invia la richiesta per consultare il volume in sede, richiederlo da
+        un'altra biblioteca (ILL) o ricevere un estratto digitale.
+      </p>
+
+      <!-- MODALITÀ: tre opzioni affiancate (radio) su desktop; su mobile il bottone .modes-toggle apre un elenco a tendina -->
+      <fieldset class="modes" id="modalita">
+        <legend class="sr-only">Modalità di ritiro</legend>
+        <button
+          class="modes-toggle"
+          type="button"
+          aria-expanded="false"
+        ></button>
+        <div class="modes-list">
+          <label
+            ><input
+              type="radio"
+              name="modalita"
+              value="Ritiro in sede"
+              data-tempi="24 ore"
+            />
+            Ritiro in sede <small>24h</small></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="modalita"
+              value="Prestito interbibliotecario"
+              data-tempi="3 – 5 giorni lavorativi"
+              checked
+            />
+            Prestito interbibliotecario (ILL) <small>3-5 gg</small></label
+          >
+          <label
+            ><input
+              type="radio"
+              name="modalita"
+              value="Document delivery digitale"
+              data-tempi="PDF entro 48 ore"
+            />
+            Document delivery digitale <small>PDF entro 48h</small></label
+          >
+        </div>
+      </fieldset>
+
+      <div class="columns">
+        <!-- FORM: tre sezioni + conferma. Validazione in richiesta.js -->
+        <form id="form-richiesta" novalidate>
+          <!-- 1. Fonte selezionata e nota opzionale -->
+          <fieldset>
+            <legend>1. Fonte bibliografica selezionata</legend>
+            <div class="source">
+              <h2>
+                Codice Diplomatico Longobardo — Vol. IV: Le Carte dei Secoli
+                VIII e IX
+              </h2>
+              <p>
+                A cura di Cesare Manaresi · Istituto Storico Italiano per il
+                Medio Evo, Roma (1960)
+              </p>
+              <!-- Conservazione: testo intero su desktop -->
+              <p class="code conservazione-testo">
+                Conservazione: Bibl. Nazionale Braidense (Milano)<br />
+                Collocazione: BRAID. R.I. VIII. 402/b<br />
+                Stato: idoneo al prestito
+              </p>
+              <!-- Menu a tendina da tablet in giù -->
+              <details class="conservazione">
+                <summary>Conservazione e collocazione</summary>
+                <p class="code">
+                  Conservazione: Bibl. Nazionale Braidense (Milano)<br />
+                  Collocazione: BRAID. R.I. VIII. 402/b<br />
+                  Stato: idoneo al prestito
+                </p>
+              </details>
+            </div>
+
+            <div class="field">
+              <label for="note"
+                >Specifiche per fascicolo o capitolo (opzionale)</label
+              >
+              <div class="input-voce">
+                <input
+                  type="text"
+                  id="note"
+                  placeholder="Es. solo capitolo sui diplomi di Brescia (pp. 142–218)"
+                />
+                <button
+                  type="button"
+                  class="mic"
+                  data-target="note"
+                  aria-label="Detta specifiche per fascicolo o capitolo"
+                  aria-pressed="false"
+                >
+                  🎤
+                </button>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 2. Dati del richiedente: ogni campo si compila a mano o a voce -->
+          <fieldset>
+            <legend>2. Dati del richiedente</legend>
+            <div class="pair">
+              <div class="field">
+                <label for="nome">Nome e cognome *</label>
+                <div class="input-voce">
+                  <input
+                    type="text"
+                    id="nome"
+                    autocomplete="name"
+                    placeholder="Es. Mario Rossi"
+                  />
+                  <button
+                    type="button"
+                    class="mic"
+                    data-target="nome"
+                    aria-label="Detta nome e cognome"
+                    aria-pressed="false"
+                  >
+                    🎤
+                  </button>
+                </div>
+                <p class="error" id="err-nome"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Email *</label>
+                <div class="input-voce">
+                  <input
+                    type="email"
+                    id="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    placeholder="nome@unibo.it"
+                  />
+                  <button
+                    type="button"
+                    class="mic"
+                    data-target="email"
+                    aria-label="Detta email"
+                    aria-pressed="false"
+                  >
+                    🎤
+                  </button>
+                </div>
+                <p class="error" id="err-email"></p>
+              </div>
+
+              <div class="field field-tel">
+                <label for="telefono">Recapito telefonico *</label>
+                <div class="input-voce">
+                  <input
+                    type="tel"
+                    id="telefono"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="+39 051 000 0000"
+                  />
+                  <button
+                    type="button"
+                    class="mic"
+                    data-target="telefono"
+                    aria-label="Detta numero di telefono"
+                    aria-pressed="false"
+                  >
+                    🎤
+                  </button>
+                </div>
+                <p class="error" id="err-telefono"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Biblioteca di ritiro e promemoria -->
+          <fieldset>
+            <legend>3. Dettagli di ritiro e avvisi</legend>
+            <div class="field">
+              <label for="biblioteca">Biblioteca di ritiro *</label>
+              <select id="biblioteca">
+                <option>
+                  Biblioteca Centrale Umanistica — Desk ILL (Via Zamboni 34)
+                </option>
+                <option>
+                  Biblioteca di Discipline Storiche (Piazza San Giovanni in
+                  Monte 2)
+                </option>
+                <option>
+                  Biblioteca Universitaria di Bologna (Via Zamboni 35)
+                </option>
+                <option>
+                  Biblioteca Giuridica Antonio Cicu (Via Zamboni 27)
+                </option>
+              </select>
+            </div>
+            <label class="label-promemoria"
+              ><input type="checkbox" checked /> Ricevi promemoria via email
+              all'arrivo del plico al Desk</label
+            >
+          </fieldset>
+
+          <!-- Conferma: condizioni del prestito e regolamento -->
+          <p style="font-size: 0.875rem; color: var(--testo-tenue)">
+            Il prestito ha durata ordinaria di <strong>30 giorni</strong>.
+            L'utente risponde dell'integrità del documento e si impegna alla
+            restituzione entro i termini comunicati.
+          </p>
+
+          <div class="field">
+            <label style="font-weight: 400" class="label-conferma"
+              ><input type="checkbox" id="regolamento" /> Ho preso visione del
+              regolamento di prestito e confermo la richiesta</label
+            >
+            <p class="error" id="err-regolamento"></p>
+          </div>
+
+          <!-- Bottoni di invio. "Salva bozza" compare solo su mobile -->
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">
+              Invia richiesta
+            </button>
+            <button class="btn btn-bozza" type="button">Salva bozza</button>
+          </div>
+
+          <!-- Esito dell'invio (letto dallo screen reader grazie a role="status") -->
+          <div class="success" id="successo" role="status" hidden>
+            <strong>Richiesta inviata.</strong> Numero di protocollo:
+            SBN-ILL-2026-0982-BO. Riceverai un'email quando il volume sarà
+            disponibile.
+          </div>
+        </form>
+
+        <!-- RIEPILOGO: si aggiorna quando cambia la modalità. I valori con id sono quelli letti dal bottone "Leggi riepilogo" -->
+        <aside>
+          <div class="panel summary">
+            <p class="label">Riepilogo richiesta</p>
+            <h2 style="font-size: 1.3rem">Codice Diplomatico Longobardo</h2>
+            <dl>
+              <div>
+                <dt>Modalità</dt>
+                <dd id="r-modalita">Prestito interbibliotecario</dd>
+              </div>
+              <div>
+                <dt>Tempi di arrivo</dt>
+                <dd id="r-tempi">3 – 5 giorni lavorativi</dd>
+              </div>
+              <div>
+                <dt>Spedizione</dt>
+                <dd class="ok" id="r-spedizione">
+                  Gratuita per utenti registrati
+                </dd>
+              </div>
+              <div>
+                <dt>Durata prestito</dt>
+                <dd id="r-durata">30 giorni</dd>
+              </div>
+            </dl>
+            <button
+              type="button"
+              class="btn btn-voce"
+              id="leggi"
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">🔊</span> Leggi riepilogo
+            </button>
+          </div>
+          <!-- Riquadro del desk: solo desktop -->
+          <div class="panel desk">
+            <strong>Desk Prestiti &amp; ILL</strong>
+            <p class="code">
+              assistenza@bibliofonti.it<br />Tel. +39 051 209 8590
+            </p>
+          </div>
+        </aside>
+
+        <!-- Riga di contatto: sostituisce il riquadro del desk da tablet in giù; il numero cliccabile compare solo su telefono piccolo -->
+        <p class="desk-contatti">
+          Hai domande? Contattaci a questa mail:
+          <a href="mailto:assistenza@bibliofonti.it"
+            >assistenza@bibliofonti.it</a
+          ><span class="desk-tel"
+            >, oppure al numero di telefono
+            <a href="tel:+390512098590">📞 +39 051 209 8590</a></span
+          >
+        </p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        © 2026 BiblioFonti &amp; Sistema Bibliotecario Nazionale (SBN / MUR)
+      </div>
+    </footer>
+
+    <script src="richiesta.js"></script>
+  </body>
+</html>

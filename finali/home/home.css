@@ -1,0 +1,595 @@
+/* 
+   INDICE
+   1. Variabili
+   2. Base
+   3. Intestazione (header)
+   4. Bottoni
+   5. Sezioni della home (hero, ricerca, card, servizi)
+   6. Footer
+   7. Media query: Tablet (<=1024px), Mobile (<=750px), Telefono piccolo (<=500px)
+   8. Media query di interazione: hover e pointer
+   ========================================================== */
+
+/*
+   1. VARIABILI 
+*/
+:root {
+  --cremisi: #900000;
+  --cremisi-scuro: #660000;
+  --inchiostro: #1a1a24;
+  --testo: #2b2b36;
+  --testo-tenue: #5f5d57;
+  --sfondo: #f4f1ea;
+  --carta: #fcfbf9;
+  --carta-scura: #f7f6f2;
+  --bordo: #e2ddd4;
+  --verde: #1b6b3e;
+  --ocra: #9a5b00;
+  --errore: #ba1a1a;
+
+  --serif: "EB Garamond", Georgia, serif;
+  --sans: "Source Sans 3", system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+/*
+   2. BASE E CLASSI RIUTILIZZABILI
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--testo);
+  background: var(--sfondo);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--inchiostro);
+  margin: 0;
+}
+
+a {
+  color: var(--cremisi);
+}
+
+a.btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
+img {
+  max-width: 100%; /* Le immagini non escono mai dal loro contenitore */
+}
+
+/* Contenitore centrato a larghezza massima */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Sezioni centrate all'85% della larghezza */
+.width {
+  max-width: 85%;
+  margin: 3rem auto;
+  border: 1px solid var(--bordo);
+}
+
+/*
+   3. INTESTAZIONE (uguale per tutte le piattaforme)
+*/
+.header {
+  background: #fff;
+  border-bottom: 1px solid var(--bordo);
+}
+
+/* Riga dell'header: logo, nav e bottoni di accesso */
+.header .container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 4rem;
+  justify-content: space-around;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--inchiostro);
+  text-decoration: none;
+}
+
+.logo b {
+  color: var(--cremisi);
+}
+
+.logo,
+.authentication {
+  flex-shrink: 0; /* Logo e bottoni mantengono sempre la loro larghezza */
+}
+
+.menu {
+  display: contents; /* Su desktop .menu "scompare": nav e authentication si comportano come figli diretti di .container */
+}
+
+.menu-toggle {
+  display: none; /* Il bottone hamburger appare solo a <=750px */
+}
+
+/* Navigazione */
+.header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header nav a {
+  color: var(--testo-tenue);
+  text-decoration: none;
+  padding: 1.25rem 0;
+  white-space: nowrap; /* i link non vanno a capo */
+}
+
+/* Voce della pagina corrente */
+.header nav a.active {
+  color: var(--cremisi);
+  font-weight: 600;
+  border-bottom: 2px solid var(--cremisi);
+}
+
+.authentication {
+  display: flex;
+  gap: 0.8rem;
+}
+
+/*
+   4. BOTTONI
+*/
+.btn {
+  font: 600 0.875rem var(--sans);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--inchiostro);
+  background: var(--carta);
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+
+/* Bottone principale (cremisi) */
+.btn-primary {
+  background: var(--cremisi);
+  border-color: var(--cremisi);
+  color: var(--carta);
+}
+
+/*
+   5. SEZIONI DELLA HOME
+*/
+
+/* 5.1 Hero: immagine + testo */
+
+/* Desktop: immagine e testo affiancati */
+.hero {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--bordo);
+  background-color: var(--carta);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;
+}
+
+/* 5.2 Ricerca */
+
+.search {
+  background: var(--carta);
+  border-bottom: 1px solid var(--bordo);
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Barra: campo + microfono + bottone Cerca */
+.search-bar {
+  display: flex;
+  justify-content: space-between;
+  width: 90%;
+  border: 1px solid var(--inchiostro);
+  background: var(--carta);
+}
+
+.search-bar input {
+  border: 0;
+  font-family: var(--serif);
+  color: var(--testo-tenue);
+  background-color: var(--sfondo);
+  font-size: 1.25rem;
+  padding: 0.7rem;
+  flex: 1; /* il campo occupa lo spazio libero */
+  min-width: 0;
+}
+
+.search-bar .btn {
+  border: 0;
+  padding: 0 2rem;
+}
+
+/* Microfono per la ricerca vocale: visibile su tutte le piattaforme (se il browser non supporta il riconoscimento, home.js lo rimuove) */
+.search-bar .mic {
+  display: block;
+  border: 0;
+  border-left: 1px solid var(--bordo);
+  background: var(--carta-scura);
+  padding: 0 0.9rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Microfono in ascolto (classe aggiunta da home.js) */
+.search-bar .mic.ascolto {
+  background: var(--cremisi);
+  color: #fff;
+}
+
+/* 5.3 Card con i numeri */
+
+/* Desktop: tre card in riga */
+.card-component {
+  display: flex;
+  gap: 2rem;
+  border: none;
+}
+
+/* Ogni card ha la stessa larghezza (flex: 1); icona e testo affiancati */
+.card {
+  background-color: var(--carta);
+  padding: 1rem;
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.card-icon {
+  font-size: 2rem;
+  color: var(--cremisi);
+  background-color: var(--sfondo);
+}
+
+/* Numero in evidenza */
+.card-group .card-title {
+  color: var(--cremisi);
+  font-size: 1.7rem;
+  margin: 0 0 1rem 0;
+}
+
+.card-group h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.5rem 0;
+}
+
+.card-group p {
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem 0;
+}
+
+/* Pallini dello slider: esistono solo a <=500px (creati da home.js) */
+.card-dots {
+  display: none;
+}
+
+/* 5.4 Servizi */
+
+.servizi-component {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Riga di un servizio: testo a sinistra, bottone a destra */
+.servizi-card {
+  background-color: var(--carta);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.servizi-group {
+  flex: 1;
+}
+
+.servizi-paragraph {
+  margin-bottom: 0;
+}
+
+/* Link con aspetto di bottone */
+.servizi-button {
+  flex-shrink: 0; /* il bottone non si restringe mai */
+  width: 12rem;
+  text-align: center;
+  white-space: nowrap; /* il testo non va a capo */
+  cursor: pointer;
+  background-color: var(--bordo);
+  padding: 1rem 0;
+  text-decoration: none;
+  color: var(--inchiostro);
+}
+
+/*
+   6. FOOTER
+*/
+.footer {
+  background: var(--inchiostro);
+  color: #d6d1c7;
+  border-top: 2px solid var(--cremisi);
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  font-size: 0.875rem;
+}
+
+/*
+   7. MEDIA QUERIES 
+   Sopra 1024px non c'è nessuna media query: è il layout Desktop.
+*/
+
+/* ---------- TABLET: max-width 1024px ---------- */
+@media (max-width: 1024px) {
+  /* Header compatto per far entrare tutta la navigazione */
+  .header .container {
+    gap: 0;
+    padding: 0 1.5rem;
+  }
+
+  .header nav {
+    gap: 1rem;
+  }
+
+  .header nav a {
+    font-size: 0.9rem;
+  }
+
+  .authentication .btn {
+    padding: 0.5rem 0.8rem;
+  }
+
+  /* Hero: immagine sopra il testo, ritagliata a proporzione fissa */
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .hero img {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 6;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+
+  /* Card: icona sopra e numero centrato */
+  .card {
+    flex-direction: column;
+  }
+
+  .card-icon {
+    width: 100%;
+  }
+
+  .card-group .card-title {
+    margin: 1rem 0 1rem 0;
+    text-align: center;
+  }
+
+  /* Servizi: spaziature ridotte e bottoni più stretti */
+  .servizi-component {
+    gap: 1rem;
+  }
+
+  .servizi-card {
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+  }
+
+  .servizi-title {
+    font-size: 1.2rem;
+  }
+
+  .servizi-button {
+    width: 9rem;
+    padding: 0.75rem 0;
+  }
+}
+
+/* ---------- MOBILE: max-width 750px ---------- */
+@media (max-width: 750px) {
+  /* Header: compare l'hamburger, il menu diventa a tendina */
+  .header {
+    position: relative;
+  }
+
+  .header .container {
+    flex-wrap: wrap;
+    height: 4rem;
+    padding: 1rem;
+    row-gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block;
+    border: 1px solid var(--inchiostro);
+    padding: 0.4rem 0.7rem;
+    font-size: 1rem;
+    cursor: pointer;
+    background: none;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  /* Menu aperto: classe .open aggiunta da home.js */
+  .header.open .menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    z-index: 10;
+    background-color: var(--carta);
+    border: 1px solid var(--inchiostro);
+    padding: 1rem 1rem 1.5rem 1rem;
+  }
+
+  .header nav {
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-end;
+  }
+
+  .header nav a {
+    padding: 0.5rem 0 0.5rem 0;
+  }
+
+  .authentication {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- TELEFONO PICCOLO: max-width 500px ---------- */
+@media (max-width: 500px) {
+  .width {
+    margin: 1.5rem auto;
+  }
+
+  /* Hero: l'immagine è rimossa e il testo si riduce */
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero-section img {
+    display: none;
+  }
+
+  .hero-text {
+    padding: 1.5rem 2rem;
+  }
+
+  .hero-text p {
+    margin-bottom: 0;
+    font-size: 1rem;
+  }
+
+  /* Ricerca */
+  .search-bar input {
+    font-size: 1rem;
+  }
+
+  /* Card: diventano uno slider orizzontale */
+  .card-component {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  /* Nasconde la barra di scorrimento (Chrome, Safari) */
+  .card-component::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Ogni card occupa tutta la larghezza e si ferma a inizio card */
+  .card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    border: 0.5px solid var(--inchiostro);
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  /* Il paragrafo descrittivo cresce, il numero (.card-title) no */
+  .card p:not(.card-title) {
+    font-size: 1.1rem;
+  }
+
+  /* Pallini sotto lo slider */
+  .card-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-dots button {
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0;
+    border: 1px solid var(--inchiostro);
+    cursor: pointer;
+  }
+
+  /* Pallino della card visibile (classe aggiunta da home.js) */
+  .card-dots button.current {
+    background: var(--cremisi);
+    border-color: var(--cremisi);
+  }
+
+  /* Servizi: testo sopra e bottone a tutta larghezza */
+  .servizi-card {
+    flex-direction: column;
+  }
+
+  .servizi-button {
+    width: 100%;
+  }
+}
+
+/* 
+   8. MEDIA QUERY DI INTERAZIONE (non dipendono dalla larghezza)
+ */
+
+/* Dispositivi con mouse: gli effetti hover esistono solo qui */
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--carta-scura);
+  }
+
+  .btn-primary:hover {
+    background: var(--cremisi-scuro);
+  }
+}
+
+/* Dispositivi touch: bersagli più grandi (almeno 44px) */
+@media (pointer: coarse) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .btn,
+  .mic {
+    min-height: 44px;
+  }
+
+  /* I bottoni dell'header restano compatti */
+  .authentication .btn {
+    min-height: 0;
+  }
+}
