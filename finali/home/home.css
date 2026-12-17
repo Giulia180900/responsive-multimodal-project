@@ -332,16 +332,16 @@ img {
 */
 .footer {
   background: var(--inchiostro);
-  color: #d6d1c7;
+  /* color: #d6d1c7; */
   border-top: 2px solid var(--cremisi);
   margin-top: 3rem;
   padding: 1.5rem 0;
-  font-size: 0.875rem;
+  /* font-size: 0.875rem; */
 }
 
 .footer .container {
   color: var(--bianco);
-  font-size: 15px;
+  font-size: 0.9rem;
   letter-spacing: 1px;
 }
 
