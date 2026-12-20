@@ -99,8 +99,9 @@ a.btn {
   text-decoration: none;
 }
 
-.logo b {
+.logo bf {
   color: var(--cremisi);
+  font-weight: 700;
 }
 
 /* Logo e bottoni non si restringono mai */
