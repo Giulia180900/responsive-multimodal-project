@@ -619,6 +619,7 @@ dialog blockquote {
 
   .authentication .btn {
     padding: 0.5rem 0.8rem;
+    text-decoration: underline;
   }
 
   .label-span {
