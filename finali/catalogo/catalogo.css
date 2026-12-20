@@ -532,6 +532,10 @@ legend.label {
   padding-top: 1rem;
 }
 
+.actions .btn {
+  text-decoration: underline;
+}
+
 /* Colori dello stato di disponibilità */
 .ok {
   color: var(--verde);
