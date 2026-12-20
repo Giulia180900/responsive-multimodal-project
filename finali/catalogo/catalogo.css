@@ -221,7 +221,7 @@ input[type="radio"] {
 */
 .footer {
   background: var(--inchiostro);
-  color: #d6d1c7;
+  color: var(--bianco);
   border-top: 2px solid var(--cremisi);
   margin-top: 3rem;
   padding: 1.5rem 0;
