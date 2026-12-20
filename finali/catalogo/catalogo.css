@@ -163,21 +163,21 @@ a.btn {
 
 /* Bottone principale (cremisi) */
 .btn-primary {
-  background: var(--cremisi);
-  border-color: var(--cremisi);
-  color: var(--bianco);
+  background: #900000;
+  border-color: #900000;
+  color: #fff;
 }
 
 /* Bottone scuro (azioni secondarie importanti) */
 .btn-dark {
-  background: var(--inchiostro);
-  color: #var(--bianco);
+  background: #212121;
+  color: #fff;
 }
 
 /* Stato "Salvato" del bottone Salva (classe aggiunta da catalogo.js) */
 .btn.saved {
   background: var(--inchiostro);
-  color: #fff;
+  color: var(--bianco);
 }
 
 /* 
