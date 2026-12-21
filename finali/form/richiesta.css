@@ -391,11 +391,27 @@ legend,
   margin-bottom: 0.25rem;
 }
 
+.field,
+.form-actions,
+.success {
+  max-width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .label-promemoria,
 .label-conferma {
   display: flex !important;
   align-items: center;
   gap: 0.3rem;
+}
+
+.label-conferma input {
+  flex-shrink: 0;
 }
 
 /* Nome, email e telefono su due colonne */
