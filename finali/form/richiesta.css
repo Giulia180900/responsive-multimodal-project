@@ -454,11 +454,6 @@ input.valid {
 }
 
 .input-voce input:focus {
-  outline: none;
-}
-
-/* Quando il campo è in focus si evidenzia tutto il blocco */
-.input-voce:focus-within {
   outline: 2px solid var(--cremisi);
   outline-offset: 1px;
 }
