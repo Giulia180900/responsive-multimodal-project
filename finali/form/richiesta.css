@@ -60,7 +60,7 @@ a {
 }
 
 a.btn {
-  text-decoration: none;
+  text-decoration: underline;
   display: inline-block;
 }
 
