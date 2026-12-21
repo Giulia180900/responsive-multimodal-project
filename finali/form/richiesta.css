@@ -379,6 +379,22 @@ legend,
   margin-bottom: 1rem;
 }
 
+.field-check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.field-check label {
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.field-check .error {
+  grid-column: 1 / -1;
+}
+
 /* Telefono con larghezza limitata (su tablet e mobile occupa tutta la riga) */
 .field-tel {
   max-width: 24rem;
