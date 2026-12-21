@@ -133,6 +133,7 @@
                   type="text"
                   id="note"
                   placeholder="Es. solo capitolo sui diplomi di Brescia (pp. 142–218)"
+                  autocomplete="off"
                 />
                 <button
                   type="button"
@@ -197,7 +198,9 @@
               </div>
 
               <div class="field field-tel">
-                <label for="telefono">Recapito telefonico *</label>
+                <label for="telefono" aria-autocomplete="telefono"
+                  >Recapito telefonico *</label
+                >
                 <div class="input-voce">
                   <input
                     type="tel"
@@ -226,7 +229,7 @@
             <legend>3. Dettagli di ritiro e avvisi</legend>
             <div class="field">
               <label for="biblioteca">Biblioteca di ritiro *</label>
-              <select id="biblioteca">
+              <select id="biblioteca" autocomplete="off">
                 <option>
                   Biblioteca Centrale Umanistica — Desk ILL (Via Zamboni 34)
                 </option>
