@@ -505,6 +505,14 @@ input.valid {
   color: var(--verde);
   padding: 1rem;
   margin-top: 1rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.success[hidden] {
+  display: none;
 }
 
 /* 7.9 Riepilogo (colonna destra) */
@@ -834,6 +842,7 @@ input.valid {
   input[type="radio"] {
     width: 1.25rem;
     height: 1.25rem;
+    flex: 0 0 auto;
   }
 
   .btn,
